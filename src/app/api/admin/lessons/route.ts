@@ -4,8 +4,8 @@ import { parseEmbedUrl } from '@/lib/embed';
 
 function isAuthorized(req: NextRequest): boolean {
   const pin = req.headers.get('x-admin-pin');
-  const expectedPin = process.env.ADMIN_PIN || '2026';
-  return pin === expectedPin;
+  const expectedPin = process.env.ADMIN_PIN;
+  return Boolean(expectedPin && pin === expectedPin);
 }
 
 export async function GET(req: NextRequest) {

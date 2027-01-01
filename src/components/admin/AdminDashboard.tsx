@@ -59,7 +59,7 @@ export function AdminDashboard() {
         headers: { 'x-admin-pin': pinToUse },
       });
       if (res.status === 401) {
-        setAuthError('PIN එක වැරදියි. (Default PIN: 2026)');
+        setAuthError('PIN එක වැරදියි. නැවත පරීක්ෂා කරන්න.');
         setAuthedPin(null);
         sessionStorage.removeItem('eduiskole_admin_pin');
         return;
@@ -190,7 +190,7 @@ export function AdminDashboard() {
             Admin Panel
           </h1>
           <p className="text-sm text-slate-600">
-            Embed links සහ පාඩම් එකතු කිරීමට PIN අංකය ඇතුළත් කරන්න (Default: 2026)
+            Embed links සහ පාඩම් එකතු කිරීමට Admin PIN අංකය ඇතුළත් කරන්න
           </p>
         </div>
 
